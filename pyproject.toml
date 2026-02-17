@@ -9,4 +9,5 @@ dependencies = [
     "numpy>=2.2.6",
     "opencv-python>=4.13.0.92",
     "pandas>=2.3.3",
+    "scikit-learn>=1.7.2",
 ]
