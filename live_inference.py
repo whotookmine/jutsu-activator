@@ -78,7 +78,12 @@ with HandLandmarker.create_from_options(options) as landmarker:
                 input_data = []
                 for hand_landmarks in sorted_hands:
                     # Draw skeleton
-                    mp_drawing.draw_landmarks(frame, hand_landmarks, mp_hands.HAND_CONNECTIONS)
+                    mp_drawing.draw_landmarks(
+                        frame,
+                        hand_landmarks, # Use proto_list, not the raw list
+                        mp_hands.HAND_CONNECTIONS,
+                        mp_drawing_styles.get_default_hand_landmarks_style(),
+                        mp_drawing_styles.get_default_hand_connections_style())
                     
                     base_x, base_y = hand_landmarks[0].x, hand_landmarks[0].y
                     
